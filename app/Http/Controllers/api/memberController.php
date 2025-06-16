@@ -1,0 +1,101 @@
+<?php
+
+namespace App\Http\Controllers\api;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Models\User;
+use Illuminate\Support\Facades\Auth;
+use App\Http\Requests\api\LoginRequest; 
+use Illuminate\Http\JsonResponse;
+class memberController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        //
+       
+    }
+
+
+    public function index_login(loginRequest $request){
+       
+        $login = [
+            'email' => $request->email,
+            'password' => $request->password,
+            'level' => 0
+        ];
+
+
+       
+        if (Auth::attempt($login)) {
+            $user = Auth::user(); 
+            $token = $user->createToken('authToken')->plainTextToken;
+            
+            return response()->json([
+                'token' => $token,
+                'user' => Auth::user()
+            ]);
+        } else {
+            return response()->json([
+                'message' => 'Sai email hoặc mật khẩu'
+            ], 401);
+            
+        }
+        
+
+       
+
+      
+    }
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function show_product()
+    {
+        //
+        ///
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        //
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //
+    }
+}
