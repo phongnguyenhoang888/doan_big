@@ -85,6 +85,7 @@ class loginController extends Controller
             $remember = true;
         }
         if(Auth::attempt($login, $remember)){
+            
              // Đăng nhập thành công va veef trang home
             return redirect('/Frontend/home/index');
         }else{

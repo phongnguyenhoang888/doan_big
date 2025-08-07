@@ -3,10 +3,10 @@
 use Illuminate\Support\Facades\Route;
 
  use App\Http\Controllers\Admin\UserController;
+use Illuminate\Support\Facades\Auth;
 
-
-Route::get('/welcome', function () {
-    return view('welcome');
+Route::get('/Frontend/home/index', function () {
+    return view('/Frontend/home/index');
 });
 
 
